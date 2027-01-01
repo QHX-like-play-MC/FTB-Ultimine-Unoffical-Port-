@@ -1,0 +1,10 @@
+pluginManagement {
+	repositories {
+		maven { url "https://maven.fabricmc.net/" }
+		gradlePluginPortal()
+		mavenCentral()
+		mavenLocal()
+	}
+}
+
+rootProject.name = 'FTB-Ultimine-Unofficial-Port-26.3'

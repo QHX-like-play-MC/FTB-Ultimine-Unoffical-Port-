@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "icon": "icon.png",
+  "id": "ftb_ultimine_unofficial_port",
+  "version": "${version}",
+  "name": "FTB Ultimine (Unofficial Port)",
+  "description": "Allows you to break multiple blocks at once. Unofficial Fabric port for Minecraft 26.3.",
+  "authors": [
+    "FTB Team (original mod)",
+    "Unofficial port"
+  ],
+  "contact": {
+    "sources": "https://github.com/FTBTeam/FTB-Ultimine",
+    "issues": "https://go.ftb.team/support-mod-issues"
+  },
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ftbultimineunofficialport.FabricInitializer"
+    ],
+    "client": [
+      "com.ftbultimineunofficialport.FabricClientInitializer"
+    ],
+    "modmenu": [
+      "com.ftbultimineunofficialport.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "ftbultimineunofficialport.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0+26.3",
+    "architectury": ">=22.1.7",
+    "cloth-config": ">=26.3.161"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "placeholder-api": "*"
+  }
+}

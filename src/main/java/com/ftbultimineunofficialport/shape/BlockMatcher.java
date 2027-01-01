@@ -1,0 +1,51 @@
+package com.ftbultimineunofficialport.shape;
+
+import com.ftbultimineunofficialport.FTBUltimine;
+import com.ftbultimineunofficialport.config.FTBUltimineServerConfig;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+
+@FunctionalInterface
+public interface BlockMatcher {
+	boolean check(BlockState original, BlockState state);
+
+	default boolean actualCheck(BlockState original, BlockState state) {
+		return (TagCache.isEmptyBlockWhitelist() || state.is(FTBUltimine.BLOCK_WHITELIST))
+				&& !state.is(FTBUltimine.EXCLUDED_BLOCKS)
+				&& check(original, state);
+	}
+
+	BlockMatcher MATCH = (original, state) -> original.getBlock() == state.getBlock();
+	BlockMatcher TAGS_MATCH_SHAPELESS = FTBUltimineServerConfig.MERGE_TAGS_SHAPELESS::match;
+	BlockMatcher TAGS_MATCH_SHAPED = FTBUltimineServerConfig.MERGE_TAGS_SHAPED::match;
+	BlockMatcher CROP_LIKE = (original, state) -> (state.getBlock() instanceof BushBlock || state.getBlock() instanceof CocoaBlock)
+			&& getBushType(state.getBlock()) == getBushType(original.getBlock());
+
+	static int getBushType(Block block) {
+		if (block instanceof CropBlock) {
+			return 1;
+		} else if (block instanceof SaplingBlock) {
+			return 2;
+		} else if (block instanceof CocoaBlock) {
+			return 3;
+		}
+
+		return 0;
+	}
+
+	class TagCache {
+		private static Boolean emptyBlockWhitelist = null;  // null = need to recompute
+
+		private static boolean isEmptyBlockWhitelist() {
+			if (emptyBlockWhitelist == null) {
+				emptyBlockWhitelist = !BuiltInRegistries.BLOCK.getTagOrEmpty(FTBUltimine.BLOCK_WHITELIST).iterator().hasNext();
+			}
+			return emptyBlockWhitelist;
+		}
+
+		public static void onReload() {
+			emptyBlockWhitelist = null;
+		}
+	}
+}
