@@ -5,7 +5,6 @@ import com.ftbultimineunofficialport.config.FTBUltimineServerConfig;
 import com.ftbultimineunofficialport.net.SyncUltimineTimePacket;
 import com.ftbultimineunofficialport.net.SyncUltimineTimePacket.TimeType;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.HashMap;
@@ -46,7 +45,7 @@ public class CooldownTracker {
             return 1f;
         }
         long tickDelta = (System.currentTimeMillis() - getLastUltimineTime(player)) / 50;  // ms -> ticks
-        return Mth.clamp((float)tickDelta / coolDown, 0f, 1f);
+        return Math.clamp((float)tickDelta / coolDown, 0f, 1f);
     }
 
     public static boolean isOnCooldown(Player player) {

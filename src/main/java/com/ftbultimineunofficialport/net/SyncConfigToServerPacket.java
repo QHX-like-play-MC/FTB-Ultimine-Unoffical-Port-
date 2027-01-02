@@ -4,7 +4,7 @@ import dev.architectury.networking.NetworkManager;
 import com.ftbultimineunofficialport.FTBUltimine;
 import com.ftbultimineunofficialport.config.FTBUltimineServerConfig;
 import com.ftbultimineunofficialport.net.SyncUltimineTimePacket.TimeType;
-import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -25,7 +25,7 @@ public record SyncConfigToServerPacket(String json) implements CustomPacketPaylo
     }
 
     public static void handle(SyncConfigToServerPacket message, NetworkManager.PacketContext context) {
-        if (context.getPlayer() instanceof ServerPlayer sp && Commands.LEVEL_GAMEMASTERS.check(sp.permissions())) {
+        if (context.getPlayer() instanceof ServerPlayer sp && CommandPermissionLevels.LEVEL_GAMEMASTERS.check(sp.permissions())) {
             context.queue(() -> {
                 MinecraftServer server = ((net.minecraft.server.level.ServerLevel) sp.level()).getServer();
 

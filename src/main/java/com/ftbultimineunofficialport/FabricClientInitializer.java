@@ -12,7 +12,7 @@ public class FabricClientInitializer implements ClientModInitializer {
         FTBUltimine.instance.proxy = new FTBUltimineClient();
 
         // TODO: remove once #6 gets fixed
-        LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(
+        LevelRenderEvents.COLLECT_SUBMITS.register(
                 ctx -> LevelRenderLastEvent.EVENT.invoker().onRenderLast(ctx.submitNodeCollector()));
     }
 }

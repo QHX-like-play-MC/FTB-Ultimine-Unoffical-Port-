@@ -1,6 +1,6 @@
 # FTB Ultimine (Unofficial Port)
 
-基于 [FTB Ultimine](https://github.com/FTBTeam/FTB-Ultimine)（原版 1.21.1）的 **Minecraft 26.3 / Fabric 非官方移植**，支持客户端与 Fabric 26.3 专用服务端。
+基于 [FTB Ultimine](https://github.com/FTBTeam/FTB-Ultimine)（原版 1.21.1）的 **Minecraft 26.4 / Fabric 非官方移植**，支持客户端与 Fabric 26.4 专用服务端。
 
 按住连锁键即可一次性挖掘、收割或处理一片同类方块，并可通过左上角形状菜单切换多种连锁形状。
 
@@ -21,16 +21,16 @@
 
 | 依赖 | 版本要求 |
 | --- | --- |
-| Minecraft | `26.3` |
+| Minecraft | `26.4`（兼容 26.4.x） |
 | Java | `>= 25` |
 | Fabric Loader | `>= 0.20.1` |
-| Fabric API | `>= 0.169.0+26.3` |
-| Architectury API | `>= 22.1.7` |
-| Cloth Config | `>= 26.3.161` |
+| Fabric API | `>= 0.170.0+26.4.1` |
+| Architectury API | `>= 23.3.7` |
+| Cloth Config | `>= 26.4.173` |
 
 **仅客户端可选：**
 
-- ModMenu `>= 21.0.3`（其前置 Placeholder API `3.2.0+26.3` 会随 ModMenu 提供）
+- ModMenu `>= 22.0.0`（其前置 Placeholder API `3.3.0+26.4` 会随 ModMenu 提供）
 
 将构建出的 jar 放入 `mods` 目录即可。专用服务端同样可直接安装，客户端 GUI 与渲染代码不会在服务端加载。
 
@@ -65,9 +65,10 @@
 
 ## 与原版的主要差异
 
-- 展平为单平台 Fabric 26.3 工程；Mod ID 为 `ftb_ultimine_unofficial_port`，包与资源命名空间为 `ftbultimineunofficialport`，版本 `2603.1.1`。
+- 展平为单平台 Fabric 26.4 工程；Mod ID 为 `ftb_ultimine_unofficial_port`，包与资源命名空间为 `ftbultimineunofficialport`，版本 `2604.1.1`。
 - 移除 FTB Library 与 FTB Ranks 依赖：配置改为 Gson JSON + Cloth Config，界面改为原生/Cloth Config 屏幕；事件与网络仍使用 Architectury API。
-- 26.3 移除了 `AxeItem` / `HoeItem` / `ShovelItem` 与旧渲染管线：斧头剥皮/刮铜/除蜡改由数据驱动 `DataComponents.BLOCK_TRANSFORMER` 处理，轮廓线使用 `LevelRenderEvents` + `submitShapeOutline`。
+- 26.3 起移除了 `AxeItem` / `HoeItem` / `ShovelItem` 与旧渲染管线：斧头剥皮/刮铜/除蜡改由数据驱动 `DataComponents.BLOCK_TRANSFORMER` 处理，轮廓线使用 `LevelRenderEvents` + `submitShapeOutline`；26.4 中轮廓提交迁移到 `LevelRenderEvents.COLLECT_SUBMITS`。
+- 26.4 权限与命令 API 适配：使用 `CommandPermissionLevels.LEVEL_GAMEMASTERS` 与 Fabric `PermissionPredicates.custom` 替代旧的 `Commands.LEVEL_GAMEMASTERS` / `CommandSourceStack::isPlayer`，冷却插值改用 `Math.clamp`。
 - 客户端与服务端入口点分离，专用服务端不加载客户端按键、渲染与配置界面类。
 
 ## 构建

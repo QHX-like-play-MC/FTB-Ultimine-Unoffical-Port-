@@ -29,7 +29,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -98,12 +98,12 @@ public class FTBUltimineClient extends FTBUltimineCommon {
 		switch (configType) {
 			case CLIENT -> editClientConfig();
 			case SERVER -> {
-				if (Commands.LEVEL_GAMEMASTERS.check(player.permissions())) {
+				if (CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.permissions())) {
 					editServerConfig();
 				}
 			}
 			case CHOOSE -> {
-				if (Commands.LEVEL_GAMEMASTERS.check(player.permissions())) {
+				if (CommandPermissionLevels.LEVEL_GAMEMASTERS.check(player.permissions())) {
 					Minecraft.getInstance().setScreenAndShow(new ChooseConfigScreen(Minecraft.getInstance().gui.screen()));
 				} else {
 					editClientConfig();
